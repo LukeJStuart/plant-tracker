@@ -1,0 +1,30 @@
+{
+  "name": "plant-tracker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "run-p dev:server dev:web",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w shared && run-p build:server build:web",
+    "build:server": "npm run build -w server",
+    "build:web": "npm run build -w web",
+    "lint": "eslint .",
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "npm-run-all2": "^7.0.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
